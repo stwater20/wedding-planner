@@ -60,6 +60,10 @@ function renderCountdown() {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const target = new Date(state.weddingDate + "T00:00:00");
   const days = Math.round((target - today) / 86400000);
+  if (isNaN(days)) {
+    box.innerHTML = '<p class="muted">日期格式不完整,請重新選擇 👇</p>';
+    return;
+  }
   if (days > 0) {
     box.innerHTML = '<span class="countdown-num">' + days + '</span><span>天後,就是你們的大日子 🎉</span>';
   } else if (days === 0) {
@@ -111,9 +115,23 @@ function renderChecklist() {
     wrap.appendChild(div);
   });
 
+  updateChecklistSummary();
+}
+
+function updateChecklistSummary() {
   const items = allItems();
   const doneCount = items.filter(function (it) { return state.checked[it.id]; }).length;
   $("#checklist-summary").textContent = "已完成 " + doneCount + " / " + items.length + " 項";
+}
+
+/* 打勾時就地更新,避免整份清單重繪造成畫面跳動 */
+function updateStageProgress(stageEl) {
+  const cbs = stageEl.querySelectorAll("input[data-item]");
+  let done = 0;
+  cbs.forEach(function (c) { if (state.checked[c.dataset.item]) done++; });
+  stageEl.querySelector(".stage-progress").textContent = done + "/" + cbs.length;
+  const pct = cbs.length ? Math.round(done / cbs.length * 100) : 0;
+  stageEl.querySelector(".stage-bar .progress-fill").style.width = pct + "%";
 }
 
 $("#stages").addEventListener("click", function (e) {
@@ -130,7 +148,9 @@ $("#stages").addEventListener("click", function (e) {
     if (cb.checked) state.checked[cb.dataset.item] = true;
     else delete state.checked[cb.dataset.item];
     save();
-    renderChecklist();
+    cb.closest(".check-item").classList.toggle("done", cb.checked);
+    updateStageProgress(cb.closest(".stage"));
+    updateChecklistSummary();
     renderDashboard();
   }
 });
