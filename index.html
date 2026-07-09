@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我們的婚禮籌備指南</title>
+  <meta name="description" content="給每一對準新人的婚禮籌備指引:互動清單、預算追蹤、賓客桌數估算與婚期倒數。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>💐 我們的婚禮籌備指南</h1>
+    <p class="subtitle">給準新人的一站式指引:照著走,不慌張</p>
+  </header>
+
+  <nav id="nav">
+    <button data-page="dashboard" class="active">總覽</button>
+    <button data-page="checklist">籌備清單</button>
+    <button data-page="budget">預算</button>
+    <button data-page="guests">賓客桌數</button>
+  </nav>
+
+  <main>
+    <!-- ===== 總覽 ===== -->
+    <section id="page-dashboard" class="page active">
+      <div class="card">
+        <h2><span class="icon">⏳</span>婚期倒數</h2>
+        <div id="countdown-display" class="countdown-row"></div>
+        <div class="date-input-row">
+          <label for="wedding-date" class="muted">婚禮日期:</label>
+          <input type="date" id="wedding-date">
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📋</span>籌備進度</h2>
+        <div class="progress-track"><div id="overall-progress-fill" class="progress-fill" style="width:0%"></div></div>
+        <p class="muted" id="overall-progress-text"></p>
+        <h2 style="margin-top:18px"><span class="icon">👉</span>接下來要做的事</h2>
+        <ul class="next-tasks" id="next-tasks"></ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">💰</span>預算概況</h2>
+        <div class="stat-grid" id="budget-stats"></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🔗</span>實用資源</h2>
+        <div class="link-list" id="external-links"></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">💾</span>資料備份</h2>
+        <p class="muted" style="margin-bottom:10px">所有資料只存在你的瀏覽器裡,換裝置前記得匯出。</p>
+        <div class="data-actions">
+          <button class="btn ghost" id="export-btn">匯出資料</button>
+          <button class="btn ghost" id="import-btn">匯入資料</button>
+          <input type="file" id="import-file" accept=".json" hidden>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 籌備清單 ===== -->
+    <section id="page-checklist" class="page">
+      <div class="checklist-toolbar">
+        <button class="btn small ghost" id="expand-all">全部展開</button>
+        <button class="btn small ghost" id="collapse-all">全部收合</button>
+        <span class="muted" id="checklist-summary"></span>
+      </div>
+      <div id="stages"></div>
+    </section>
+
+    <!-- ===== 預算 ===== -->
+    <section id="page-budget" class="page">
+      <div class="card">
+        <h2><span class="icon">💰</span>預算追蹤</h2>
+        <p class="muted" style="margin-bottom:10px">已幫你列好常見項目,金額直接填;不需要的項目可刪除。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>分類</th><th>項目</th><th style="text-align:right">預算</th><th style="text-align:right">實際支出</th><th style="text-align:right">差額</th><th></th></tr>
+            </thead>
+            <tbody id="budget-body"></tbody>
+            <tfoot><tr class="totals-row" id="budget-totals"></tr></tfoot>
+          </table>
+        </div>
+        <div class="add-row-form">
+          <input type="text" id="new-budget-category" placeholder="分類(例:宴客)">
+          <input type="text" id="new-budget-name" placeholder="項目名稱">
+          <button class="btn" id="add-budget-btn">新增項目</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 賓客桌數 ===== -->
+    <section id="page-guests" class="page">
+      <div class="card">
+        <h2><span class="icon">🧮</span>桌數快速估算</h2>
+        <div class="estimator-grid">
+          <div class="field">
+            <label for="est-invited">預計邀請人數</label>
+            <input type="number" id="est-invited" min="0" placeholder="例:200">
+          </div>
+          <div class="field">
+            <label for="est-rate">預估出席率 (%)</label>
+            <input type="number" id="est-rate" min="0" max="100" value="85">
+          </div>
+          <div class="field">
+            <label for="est-per-table">每桌人數</label>
+            <input type="number" id="est-per-table" min="1" value="10">
+          </div>
+        </div>
+        <div class="estimate-result" id="estimate-result"></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📇</span>賓客名單</h2>
+        <div class="stat-grid" id="guest-stats" style="margin-bottom:14px"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>姓名/家庭</th><th>關係</th><th style="text-align:right">人數</th><th>出席狀態</th><th></th></tr>
+            </thead>
+            <tbody id="guest-body"></tbody>
+          </table>
+        </div>
+        <div class="add-row-form">
+          <input type="text" id="new-guest-name" placeholder="姓名或家庭(例:陳叔叔一家)">
+          <select id="new-guest-relation">
+            <option>親戚</option><option>朋友</option><option>同事</option><option>家人</option><option>其他</option>
+          </select>
+          <input type="number" id="new-guest-count" min="1" value="1" style="max-width:90px">
+          <button class="btn" id="add-guest-btn">新增</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>用心籌備,輕鬆結婚 · 資料僅儲存於你的瀏覽器</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
