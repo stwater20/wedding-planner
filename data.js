@@ -134,5 +134,5 @@ const DEFAULT_BUDGET_ITEMS = [
 ];
 
 const EXTERNAL_LINKS = [
-  { name: "婚宴場地比較表", url: "https://stwater20.github.io/wedding-venues/", desc: "各大婚宴場地的價格與條件整理" }
+  { name: "婚宴場地比較表", url: "https://wedding-venues.sectools.tw/", desc: "各大婚宴場地的價格與條件整理" }
 ];
